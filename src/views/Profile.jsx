@@ -27,7 +27,7 @@ const Profile = () => {
   return (
     <>
       <h2>{user.username}</h2>
-      <ul>
+      <ul className="rounded-full bg-black border-white p-10 m-4 hover:bg-blue-400 transition delay-200 cursor-not-allowed">
         <li>Registered: {user.created_at}</li>
         <li>Email: {user.email}</li>
         <li>User level: {user.level_name}</li>

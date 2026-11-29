@@ -1,6 +1,7 @@
 import {useLocation, useNavigate} from 'react-router';
 import {useUser} from '../hooks/apiHooks';
 import {useState} from 'react';
+import Likes from '../components/Likes';
 
 const Single = () => {
   const {getUserInformation} = useUser();
@@ -13,9 +14,10 @@ const Single = () => {
     const user = await getUserInformation(item.user_id);
     setOwner(user);
   };
+  // console.log(item.media_id);
   return (
     <>
-      <h2>Single media file</h2>
+      <Likes media_id={item.media_id} />
       <h3>{item.title}</h3>
       {item.media_type.startsWith('image') ? (
         <img src={item.filename} alt={item.description} />
