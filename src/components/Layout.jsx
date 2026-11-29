@@ -1,4 +1,4 @@
-import {Link, Outlet} from 'react-router';
+import {NavLink, Outlet} from 'react-router';
 import {useUserContext} from '../hooks/contextHooks';
 import {useEffect} from 'react';
 
@@ -12,25 +12,25 @@ const Layout = () => {
   return (
     <div>
       <nav>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
+        <ul className="rounded-lg list-none m-0 p-0 overflow-hidden bg-gray-400 flex justify-end *:block *:text-white *:text-center *:p-4 *:decoration-0 *:hover:bg-black">
+          <li className="">
+            <NavLink to="/">Home</NavLink>
           </li>
           {user ? (
             <>
               <li>
-                <Link to="/profile">Profile</Link>
+                <NavLink to="/profile">Profile</NavLink>
               </li>
               <li>
-                <Link to="/upload">Upload</Link>
+                <NavLink to="/upload">Upload</NavLink>
               </li>
               <li>
-                <Link to="/logout">Logout</Link>
+                <NavLink to="/logout">Logout</NavLink>
               </li>
             </>
           ) : (
             <li>
-              <Link to="/login">Login</Link>
+              <NavLink to="/login">Login</NavLink>
             </li>
           )}
         </ul>

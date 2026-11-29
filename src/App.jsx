@@ -7,6 +7,7 @@ import './App.css';
 import Profile from './views/Profile';
 import Upload from './views/Upload';
 import Single from './views/Single';
+import Modify from './views/Modify';
 import Login from './views/Login';
 import Logout from './views/Logout';
 
@@ -38,6 +39,14 @@ const App = () => {
               />
               <Route path="/single" element={<Single />} />
               <Route path="/login" element={<Login />} />
+              <Route
+                path="/modify"
+                element={
+                  <ProtectedRoute>
+                    <Modify />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/logout"
                 element={
